@@ -16,3 +16,11 @@ Name2 Name2:
   avatar      : "bio-photo.jpg"
   twitter     : "name2"
   google_plus : "Name"
+
+  chen:
+  name      : "Chen Zhiliang"
+  email     : "chenzhiliang@u.nus.edu"
+  bio       : "Singaporean CS PhD student at NUS working on LLMs, data selection, and planning."
+  avatar    : "your-photo.jpg"
+  googlescholar : "https://scholar.google.com/citations?user=XXXX"
+  linkedin  : "zhiliang-chen"   # only the username part

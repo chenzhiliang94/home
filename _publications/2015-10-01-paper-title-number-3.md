@@ -4,8 +4,8 @@ collection: publications
 category: manuscripts
 # permalink: /publication/2010-10-01-paper-title-number-2
 # external_url: https://arxiv.org/abs/2502.00270
-date: 2025-10-01
-venue: 'DATA-FM, ICLR 2025. arXiv:2502.00270'
+date: 2026-10-01
+venue: 'ICLR'
 external_url: "https://arxiv.org/abs/2502.00270"
 image: images/publication/DUET.gif
 ---

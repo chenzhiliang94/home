@@ -8,7 +8,7 @@
 #      Markdown formatted page while the second is generated using JSON.
 
 main:
-  - title: "Publications"
+  # - title: "Publications"
     #url: /publications/
 
   # - title: "Talks"
@@ -24,7 +24,7 @@ main:
   #   url: /year-archive/
     
   - title: "CV"
-    url: /assets/files/Zhiliang_Chen_CV_final.pdf
+    url: /assets/files/Zhiliang_Chen_CV_finalv2.pdf
     external: true
     
   # - title: "CV"

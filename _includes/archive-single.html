@@ -26,9 +26,9 @@
       </div>
     {% endif %}
 
-    {% if post.image %}
-    <img src="{{ site.baseurl }}/{{ post.image }}" alt="Thumbnail for {{ title }}" style="width: 800px; height: auto; object-fit: cover; border-radius: 6px;" />
-  {% endif %}
+    <!-- {% if post.image %}
+    <img src="{{ site.baseurl }}/{{ post.image }}" alt="Thumbnail for {{ title }}" style="width: 500px; height: auto; object-fit: cover; border-radius: 6px;" />
+  {% endif %} -->
 
     <h2 class="archive__item-title" itemprop="headline">
       {% if post.link %}
@@ -46,10 +46,17 @@
         {% if post.collection == 'teaching' %}
           <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.collection == 'publications' %}
-          <p> <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
+          <p> <strong>{{ post.venue }}</strong>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif post.date %}
          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ post.date | default: "1900-01-01" | date_to_xmlschema }}">{{ post.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
         {% endif %}
+
+        {% if post.image %}
+  <img src="{{ site.baseurl }}/{{ post.image }}" 
+       alt="Thumbnail for {{ title }}" 
+       style="width: 400px; height: auto; object-fit: cover; border-radius: 6px;" />
+{% endif %}
+
         <hr class="entry-divider" />
     {% if post.excerpt and site.read_more != 'enabled' %}
     <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
