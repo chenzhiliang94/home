@@ -9,13 +9,13 @@
 # Basic Site Settings
 locale                   : "en-US"
 site_theme               : "default"
-title                    : "Chen Zhiliang"
+title                    : "Zhiliang Chen"
 title_separator          : "-"
-name                     : &name "Your Name"
-description              : &description "personal description"
+name                     : &name "Zhiliang Chen"
+description              : &description "Zhiliang Chen — Research Scientist Intern at Meta and CS PhD candidate at NUS, working on LLMs, data selection, and planning."
 url                      : https://chenzhiliang94.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io" or if you already have some other page hosted on Github then use "https://[your GitHub username].github.io/[Your Repo Name]"
 baseurl                  : "/home" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "chenzhiliang94/home"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -23,17 +23,17 @@ repository               : "academicpages/academicpages.github.io"
 author:
   # Biographic information
   avatar           : "profile_pic.jpg"
-  name             : 
-  pronouns         : # example: "she/her"  
-  bio              : 
-  location         : 
-  employer         : 
+  name             : "Zhiliang Chen"
+  pronouns         : # example: "she/her"
+  bio              : "Research Scientist Intern at **Meta**. CS PhD candidate at NUS working on LLMs, data selection, and planning."
+  location         : "Singapore"
+  employer         : # removed from sidebar (bio already mentions it)
   uri              : # URL
   email            : "chenzhiliang@u.nus.edu" 
 
   # Academic websites
   academia         : # URL
-  arxiv            : "chen-zhi-liang-nus"
+  arxiv            : # removed from sidebar
   googlescholar    : "https://scholar.google.com/citations?user=Cw7LTkkAAAAJ"
   impactstory      : # URL
   orcid            : # URL
@@ -78,10 +78,8 @@ author:
 
 # Publication Category - The following the list of publication categories and their headings
 publication_category:
-  books:
-    title: 'Books'
   manuscripts:
-    title: 'Research'    
+    title: 'Research'
   conferences:
     title: 'Patents'
 

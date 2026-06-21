@@ -1,9 +1,9 @@
 ---
 title: "DUET: Optimizing Training Data Mixtures via Feedback from Unseen Evaluation Tasks"
+authors: "<b>Zhiliang Chen</b>, Gregory Kang Ruey Lau, Chuan-Sheng Foo, Bryan Kian Hsiang Low"
 collection: publications
 category: manuscripts
-# permalink: /publication/2010-10-01-paper-title-number-2
-# external_url: https://arxiv.org/abs/2502.00270
+permalink: /publication/duet
 date: 2026-10-01
 venue: 'ICLR'
 external_url: "https://arxiv.org/abs/2502.00270"

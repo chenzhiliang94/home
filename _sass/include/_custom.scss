@@ -1,0 +1,253 @@
+/* ==========================================================================
+   CUSTOM POLISH
+   Stylistic refinements layered on top of the Academic Pages theme.
+   Imported last in main.scss so these rules win.
+   ========================================================================== */
+
+/* ---- Palette + global tokens ------------------------------------------- */
+:root {
+  --accent              : #2563eb;
+  --accent-dark         : #1d4ed8;
+  --accent-soft         : rgba(37, 99, 235, 0.08);
+  --ink                 : #1f2933;
+  --ink-soft            : #52606d;
+
+  /* Override theme variables so links/headings pick up the new accent */
+  --global-link-color           : var(--accent);
+  --global-link-color-hover     : var(--accent-dark);
+  --global-link-color-visited   : var(--accent);
+  --global-text-color           : var(--ink);
+  --global-text-color-light     : var(--ink-soft);
+  --global-masthead-link-color  : var(--ink);
+}
+
+/* ---- Typography --------------------------------------------------------- */
+$font-ui: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-read: "Newsreader", Georgia, "Times New Roman", serif;
+
+html { font-size: 17px; }
+
+body,
+.page__content,
+.archive__item,
+.author__content,
+.masthead,
+.greedy-nav,
+button,
+input,
+.btn {
+  font-family: $font-ui;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.page__content {
+  color: var(--ink);
+  line-height: 1.72;
+  letter-spacing: 0.1px;
+}
+
+.page__content p,
+.author__bio {
+  font-family: $font-read;
+  font-size: 1.05rem;
+  line-height: 1.78;
+}
+
+h1, h2, h3, h4, h5, h6,
+.page__title,
+.archive__item-title,
+.author__name {
+  font-family: $font-ui;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+/* Section headers like "Research" and "Patents" get an accent underline.
+   Excludes publication titles, which are also <h2> but styled separately. */
+.page__content h1:not(.archive__item-title),
+.page__content h2:not(.archive__item-title) {
+  margin: 2em 0 1.1em;
+  padding-bottom: 0.35em;
+  font-size: 1.4em;
+  border-bottom: 2px solid var(--accent);
+  display: inline-block;
+}
+
+/* Links: smoother underline, refined hover */
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  transition: color 0.15s ease-in-out;
+}
+.page__content a:not(.btn) {
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent-soft);
+}
+.page__content a:not(.btn):hover {
+  color: var(--accent-dark);
+  border-bottom-color: var(--accent);
+}
+
+/* ---- Masthead / navigation --------------------------------------------- */
+.masthead {
+  border-bottom: 1px solid var(--global-border-color);
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+}
+.masthead__inner-wrap { padding-top: 0.9em; padding-bottom: 0.9em; }
+
+.greedy-nav .site-title { font-weight: 700; letter-spacing: -0.01em; }
+
+.greedy-nav a {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.greedy-nav a:not(.site-title) {
+  position: relative;
+}
+.greedy-nav a:not(.site-title)::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -4px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s ease-in-out;
+}
+.greedy-nav a:not(.site-title):hover::after { transform: scaleX(1); }
+
+/* ---- Author sidebar ----------------------------------------------------- */
+.author__avatar img {
+  border-radius: 8px;
+  border: 4px solid #fff;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+  max-width: 180px;
+}
+
+.author__name {
+  margin-top: 0.6em;
+  font-size: 1.35em;
+}
+
+.author__bio {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* Hide the non-functional template "Follow" button */
+.author__urls-wrapper > button.btn { display: none; }
+
+.author__urls a:hover { color: var(--accent-dark); }
+
+/* ---- Publication / research list --------------------------------------- */
+
+/* The template prints a bare <hr> after each section title and between
+   entries; the card layout replaces both, so hide them. */
+.page__content hr,
+hr.entry-divider { display: none; }
+
+/* Each publication renders as a clean, hoverable card */
+.list__item { margin: 0 0 0.85rem; }
+
+.archive__item {
+  padding: 1.05em 1.3em;
+  border: 1px solid var(--global-border-color);
+  border-radius: 12px;
+  background: #fff;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.archive__item:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  transform: translateY(-1px);
+}
+
+.archive__item-title {
+  margin: 0 0 0.4em;
+  font-size: 1.1em;
+  line-height: 1.4;
+}
+.archive__item-title a {
+  border-bottom: none;
+  color: var(--ink);
+}
+.archive__item-title a:hover { color: var(--accent); }
+
+/* Author line, with the site owner's name emphasised */
+.page__content .pub-authors {
+  margin: 0 0 0.6em;
+  font-family: $font-ui;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.page__content .pub-authors b { color: var(--ink); font-weight: 600; }
+
+/* Venue badge + year */
+.page__content .pub-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: $font-ui;
+}
+.pub-venue {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+  padding: 3px 11px;
+  border-radius: 999px;
+}
+.pub-year {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.page__footer {
+  border-top: 1px solid var(--global-border-color);
+}
+.page__footer-copyright { font-family: $font-ui; }
+
+/* ---- Misc --------------------------------------------------------------- */
+.page__content strong { font-weight: 600; }
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-dark);
+}
+
+/* ---- Awards list ------------------------------------------------------- */
+.page__content .awards-list {
+  list-style: none;
+  margin: 0.5em 0 0;
+  padding: 0;
+}
+.page__content .awards-list li {
+  display: flex;
+  gap: 16px;
+  padding: 0.75em 0;
+  border-bottom: 1px solid var(--global-border-color);
+  font-family: $font-ui;
+}
+.page__content .awards-list li:last-child { border-bottom: none; }
+.award-year {
+  flex: 0 0 52px;
+  font-weight: 700;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+}
+.award-body {
+  color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+.award-body b { font-weight: 600; }

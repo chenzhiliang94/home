@@ -1,8 +1,9 @@
 ---
 title: "Towards AutoAI: Optimizing a Machine Learning System with Black-box and Differentiable Components"
+authors: "<b>Zhiliang Chen</b>, Chuan-Sheng Foo, Bryan Kian Hsiang Low"
 collection: publications
 category: manuscripts
-permalink: /publication/2010-10-01-paper-title-number-2
+permalink: /publication/autoai
 date: 2024-10-01
 venue: 'ICML'
 external_url: "https://proceedings.mlr.press/v235/chen24m.html"

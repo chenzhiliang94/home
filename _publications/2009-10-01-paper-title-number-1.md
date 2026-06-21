@@ -1,8 +1,9 @@
 ---
 title: "Broaden your SCOPE! Efficient Multi-turn Conversation Planning for LLMs with Semantic Space"
+authors: "<b>Zhiliang Chen</b>, Xinyuan Niu, Chuan-Sheng Foo, Bryan Kian Hsiang Low"
 collection: publications
 category: manuscripts
-permalink: /publication/2010-10-01-paper-title-number-2
+permalink: /publication/scope
 date: 2025-10-01
 venue: 'ICLR Spotlight'
 external_url: "https://openreview.net/forum?id=3cgMU3TyyE"

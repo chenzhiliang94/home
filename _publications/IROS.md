@@ -1,5 +1,6 @@
 ---
 title: "The reasonable crowd: Towards evidence-based and interpretable models of driving behavior"
+authors: "Bassam Helou, Aditya Dusi, Anne Collin, Noushin Mehdipour, <b>Zhiliang Chen</b>, Cristhian Lizarazo, Calin Belta, Tichakorn Wongpiromsarn, Radboud Duintjer Tebbens, Oscar Beijbom"
 collection: publications
 category: manuscripts
 permalink: /publication/iros

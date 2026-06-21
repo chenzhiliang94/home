@@ -1,26 +1,10 @@
 # Authors
+# Each key is referenced by the `author:` field in a page/post's front matter.
 
-Name Name:
-  name        : "Name Name"
-  uri         : "http://name.com"
-  email       : "name@name.com"
-  bio         : "This is the first name."
-  avatar      : "bio-photo-2.jpg"
-  twitter     : "name"
-  google_plus : "Name"
-
-Name2 Name2:
-  name        : "Name2 Name2"
-  email       : "name2@name2.com"
-  bio         : "I ordered what?"
-  avatar      : "bio-photo.jpg"
-  twitter     : "name2"
-  google_plus : "Name"
-
-  chen:
-  name      : "Chen Zhiliang"
-  email     : "chenzhiliang@u.nus.edu"
-  bio       : "Singaporean CS PhD student at NUS working on LLMs, data selection, and planning."
-  avatar    : "your-photo.jpg"
-  googlescholar : "https://scholar.google.com/citations?user=XXXX"
-  linkedin  : "zhiliang-chen"   # only the username part
+chen:
+  name          : "Zhiliang Chen"
+  email         : "chenzhiliang@u.nus.edu"
+  bio           : "Research Scientist Intern at Meta. CS PhD candidate at NUS working on LLMs, data selection, and planning."
+  avatar        : "profile_pic.jpg"
+  googlescholar : "https://scholar.google.com/citations?user=Cw7LTkkAAAAJ"
+  linkedin      : "chen-zhi-liang-nus"
