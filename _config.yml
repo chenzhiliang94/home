@@ -25,7 +25,7 @@ author:
   avatar           : "profile_pic.jpg"
   name             : "Zhiliang Chen"
   pronouns         : # example: "she/her"
-  bio              : "Research Scientist Intern at **Meta**. CS PhD candidate at NUS working on LLMs, data selection, and planning."
+  bio              : "Research Scientist Intern at Meta. CS PhD candidate at NUS working on LLMs, data selection, and planning."
   location         : "Singapore"
   employer         : # removed from sidebar (bio already mentions it)
   uri              : # URL
