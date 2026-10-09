@@ -13,26 +13,66 @@ author_profile: true
 {% endif %} -->
 
 {% if site.author.googlescholar %}
-  <div class="wordwrap">I'm Zhiliang Chen, a Singaporean CS PhD student at National University of Singapore (NUS), and currently a Research Scientist Intern at <a href="https://www.meta.com" target="_blank" rel="noopener">Meta</a>'s Adaptive Experimentation team. I spent the larger part of my career working with self-driving cars at <a href="https://www.motional.com" target="_blank" rel="noopener">Motional</a> before starting my PhD. My research interest spans several area in ML including LLMs, data selection and planning. I try to uncover some novel and practical problems that arise in these areas, before developing principled methods to solve them. I am also interested in uncovering useful signals at small ML scales to make informed decisions at large ML scales.</div>
+  <div class="wordwrap">I'm Zhiliang Chen, a Singaporean CS PhD student at National University of Singapore (NUS), supervised by <a href="https://www.comp.nus.edu.sg/cs/people/lowkh/" target="_blank" rel="noopener">Bryan Low</a>. I spent the larger part of my career working with self-driving cars at <a href="https://www.motional.com" target="_blank" rel="noopener">Motional</a> before starting my PhD. My research interest spans several area in ML including LLMs, data selection and planning. I am also interested in uncovering useful signals at small ML scales to make informed decisions at large ML scales.</div>
 {% endif %}
+
+<h2>Timeline</h2><hr />
+<ul class="timeline">
+  <li>
+    <div class="tl-when">2026 Jul &ndash; Present</div>
+    <ul><li><strong>Research Intern</strong>, Meta &middot; Ranking AI &amp; Research</li></ul>
+  </li>
+  <li>
+    <div class="tl-when">2026 Apr &ndash; Jun</div>
+    <ul><li><strong>Research Intern</strong>, Meta &middot; Adaptive Experimentation, Central Applied Science</li></ul>
+  </li>
+  <li>
+    <div class="tl-when">2025 Apr &ndash; Nov</div>
+    <ul><li><strong>Research Intern</strong>, Motional &middot; Embodied AI</li></ul>
+  </li>
+  <li>
+    <div class="tl-when">2022 &ndash; Present</div>
+    <ul><li><strong>PhD</strong>, Department of Computer Science, National University of Singapore</li></ul>
+  </li>
+  <li>
+    <div class="tl-when">2020 &ndash; 2022</div>
+    <ul><li><strong>Research Engineer</strong>, Motional</li></ul>
+  </li>
+</ul>
 
 {% include base_path %}
 
-<!-- New style rendering if publication categories are defined -->
+<!-- Publication categories rendered as tabs (first category shown by default) -->
 {% if site.publication_category %}
-  {% for category in site.publication_category  %}
-    {% assign title_shown = false %}
-    {% for post in site.publications reversed %}
-      {% if post.category != category[0] %}
-        {% continue %}
-      {% endif %}
-      {% unless title_shown %}
-        <h2>{{ category[1].title }}</h2><hr />
-        {% assign title_shown = true %}
-      {% endunless %}
-      {% include archive-single.html %}
+  <div class="pub-tabs" role="tablist">
+    {% for category in site.publication_category %}
+      <button class="pub-tab{% if forloop.first %} is-active{% endif %}" role="tab"
+              data-target="pub-{{ category[0] }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">
+        {{ category[1].title }}
+      </button>
     {% endfor %}
+  </div>
+  {% for category in site.publication_category %}
+    <div class="pub-panel{% if forloop.first %} is-active{% endif %}" id="pub-{{ category[0] }}" role="tabpanel"{% unless forloop.first %} hidden{% endunless %}>
+      {% for post in site.publications reversed %}
+        {% if post.category == category[0] %}
+          {% include archive-single.html %}
+        {% endif %}
+      {% endfor %}
+    </div>
   {% endfor %}
+  <script>
+    document.querySelectorAll('.pub-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.pub-tab').forEach(function (t) {
+          t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.pub-panel').forEach(function (p) { p.classList.remove('is-active'); p.hidden = true; });
+        tab.classList.add('is-active'); tab.setAttribute('aria-selected', 'true');
+        var panel = document.getElementById(tab.dataset.target); panel.classList.add('is-active'); panel.hidden = false;
+      });
+    });
+  </script>
 {% else %}
   {% for post in site.publications reversed %}
     {% include archive-single.html %}

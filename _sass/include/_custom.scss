@@ -187,6 +187,18 @@ hr.entry-divider { display: none; }
 }
 .page__content .pub-authors b { color: var(--ink); font-weight: 600; }
 
+/* Optional note after a publication title, e.g. "(Work done at Meta)" */
+.page__content .archive__item-title .pub-note,
+.archive .archive__item-title .pub-note {
+  display: inline-block;       /* blocks the title's underline from propagating */
+  text-decoration: none;
+  font-family: $font-ui;
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
 /* Venue badge + year */
 .page__content .pub-meta {
   display: flex;
@@ -210,6 +222,97 @@ hr.entry-divider { display: none; }
   font-size: 0.85rem;
   color: var(--ink-soft);
 }
+
+/* ---- Timeline ---------------------------------------------------------- */
+.page__content .timeline,
+.archive .timeline {
+  list-style: none;
+  margin: 0 0 2em;
+  padding: 0;
+  font-family: $font-ui;
+}
+.page__content .timeline,
+.archive .timeline > li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--global-border-color);
+}
+.page__content .timeline,
+.archive .timeline > li:last-child { border-bottom: 0; }
+.page__content .timeline,
+.archive .timeline .tl-when {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 2px;
+}
+.page__content .timeline,
+.archive .timeline ul {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.page__content .timeline,
+.archive .timeline ul li {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.page__content .timeline,
+.archive .timeline ul li strong { color: var(--ink); }
+
+/* ---- Publication tabs (Research / Patents) ----------------------------- */
+.page__content .pub-tabs,
+.archive .pub-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin: 2em 0 1.4em;
+}
+.page__content .pub-tab,
+.archive .pub-tab {
+  appearance: none;
+  margin: 0;
+  padding: 0.35em 1em 0.4em;
+  background: #fff;
+  border: 1px solid var(--global-border-color);
+  border-radius: 10px;
+  font-family: $font-ui;
+  font-weight: 700;
+  font-size: 1.4em;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: background-color 0.15s ease-in-out, color 0.15s ease-in-out,
+              border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out,
+              transform 0.1s ease-in-out;
+}
+.page__content .pub-tab,
+.archive .pub-tab:hover {
+  border-color: var(--ink-soft);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+.page__content .pub-tab,
+.archive .pub-tab:active { transform: translateY(1px); }
+.page__content .pub-tab,
+.archive .pub-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.page__content .pub-tab,
+.archive .pub-tab.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.page__content .pub-panel,
+.archive .pub-panel { display: none; }
+.page__content .pub-panel,
+.archive .pub-panel.is-active { display: block; }
 
 /* ---- Footer ------------------------------------------------------------- */
 .page__footer {
