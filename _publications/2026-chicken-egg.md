@@ -5,6 +5,6 @@ collection: publications
 category: manuscripts
 permalink: /publication/chicken-egg
 date: 2026-11-01
-venue: 'NeurIPS 2026'
+venue: 'NeurIPS'
 external_url: "https://arxiv.org/abs/2602.08351"
 ---
